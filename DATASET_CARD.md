@@ -66,6 +66,26 @@ Full schema: `docs/schema.md`; executable: `schema/banking_kg.cypher`; standards
 | LEI records | GLEIF | CC0 1.0 |
 | Bank layer: 26-table customer data request | Samyama synthetic generator (seeds 42 and 7) | synthetic; no real person or institution |
 
+### Licence analysis
+
+What each upstream source's published terms allow, as read from the publisher's pages on
+2026-12-29, and how that sits with this repository's own licence.
+
+| Source | Licence, per the publisher | Redistribution | Commercial use | Attribution | Share-alike |
+|---|---|---|---|---|---|
+| HMDA LAR + filers 2023 ([ffiec.cfpb.gov](https://ffiec.cfpb.gov/data-browser/)) | no licence statement found on the CFPB/FFIEC pages; [catalog.data.gov](https://catalog.data.gov/dataset/hmda-public-data-starting-in-2017) lists none either. Data published by a US federal agency, which is generally not subject to US copyright ([17 U.S.C. 105](https://www.law.cornell.edu/uscode/text/17/105)) | not restricted by any stated term | not restricted by any stated term | not required by any stated term | no |
+| FDIC BankFind institutions and financials ([api.fdic.gov](https://api.fdic.gov/banks/docs/)) | US public domain (`us-pd`) per its [catalog.data.gov entry](https://catalog.data.gov/dataset/fdic-bankfind-suite-api) | allowed | allowed | not required | no |
+| SBA 7(a) & 504 FOIA ([data.sba.gov](https://data.sba.gov/dataset/7a-504-foia)) | "U.S. Government Works", [public domain label](https://www.usa.gov/publicdomain/label/1.0/) | allowed | allowed | not required | no |
+| GLEIF LEI records ([api.gleif.org](https://api.gleif.org/api/v1/lei-records)) | CC0 1.0 per the [LEI data terms of use](https://www.gleif.org/en/meta/lei-data-terms-of-use/), section II.3 | allowed | allowed | not required; the terms forbid implying GLEIF endorses derived data (section IV.2) | no |
+| Bank layer | synthetic, generated for this repository | governed by `LICENSE` | governed by `LICENSE` | — | — |
+
+**Code and data.** No upstream source above imposes a non-commercial, attribution or
+share-alike condition, so none of them limits how the graph may be shared. What limits it is
+this repository's own [`LICENSE`](LICENSE): proprietary and confidential, covering the code,
+the schema and the compiled graph (its data notice), with each public source keeping its own terms. The HMDA entry is the one whose terms
+are inferred rather than stated: the publisher's pages give no licence, so its row rests on
+federal-government authorship, not on a published grant.
+
 ## Intended use
 
 Demonstrating what a graph adds to a bank's own data and its regulatory filings: provenance and
