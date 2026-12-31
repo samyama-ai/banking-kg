@@ -57,6 +57,78 @@ competitor. Computed from the connections between customers, not from each custo
 **Across the line:** *How does our book sit beside the market?* — our mortgages in the same product
 taxonomy as every DC origination, our profile in the same vector space as every DC lender.
 
+## Schema
+
+<!-- schema:begin -->
+<!-- samyama schema banking-kg.sgsnap | Samyama Graph v1.20.0 | sha256 e70f56e210f236eba660fab2e4b63615aa814f8ef96cbcb1319537fbb11b72fb | 2026-12-31 -->
+```mermaid
+graph LR
+    Account["Account<br/>11525"]
+    Address["Address<br/>807"]
+    Application["Application<br/>17474"]
+    Audience["Audience<br/>6"]
+    Business["Business<br/>858"]
+    BusinessUnit["BusinessUnit<br/>17"]
+    Card["Card<br/>20698"]
+    Collateral["Collateral<br/>1517"]
+    Counterparty["Counterparty<br/>29"]
+    County["County<br/>1"]
+    CreditLine["CreditLine<br/>707"]
+    Customer["Customer<br/>5000"]
+    CustomerLoan["CustomerLoan<br/>1807"]
+    DenialReason["DenialReason<br/>9"]
+    DevelopmentCompany["DevelopmentCompany<br/>4"]
+    Filing["Filing<br/>895"]
+    Franchise["Franchise<br/>44"]
+    Household["Household<br/>2677"]
+    Industry["Industry<br/>221"]
+    LegalEntity["LegalEntity<br/>478"]
+    Lender["Lender<br/>539"]
+    Loan["Loan<br/>8616"]
+    LoanProduct["LoanProduct<br/>6"]
+    MSA["MSA<br/>1"]
+    MerchantCategory["MerchantCategory<br/>35"]
+    Product["Product<br/>32"]
+    Purchaser["Purchaser<br/>9"]
+    SBALoan["SBALoan<br/>966"]
+    Tract["Tract<br/>201"]
+    Account -->|"HAS_CARD (20698)"| Card
+    Account -->|"HAS_CREDIT_LINE (707)"| CreditLine
+    Account -->|"HAS_LOAN (1807)"| CustomerLoan
+    Account -->|"OF_PRODUCT (11525)"| Product
+    Account -->|"PAID_BY (2803)"| Counterparty
+    Account -->|"RECEIVES_FROM (134)"| Counterparty
+    Account -->|"SENDS_TO (2178)"| Counterparty
+    Account -->|"SPENDS_AT (81269)"| MerchantCategory
+    Application -->|"DENIED_FOR (3718)"| DenialReason
+    Application -->|"FILED_WITH (17474)"| Lender
+    Application -->|"FOR_PRODUCT (17474)"| LoanProduct
+    Application -->|"IN_TRACT (17346)"| Tract
+    Application -->|"ORIGINATED_AS (8616)"| Loan
+    Business -->|"BORROWED (966)"| SBALoan
+    Business -->|"IN_INDUSTRY (866)"| Industry
+    Business -->|"LOCATED_AT (844)"| Address
+    County -->|"IN_MSA (1)"| MSA
+    Customer -->|"BORROWS (1807)"| CustomerLoan
+    Customer -->|"HOLDS_CARD (3603)"| Card
+    Customer -->|"IN_AUDIENCE (3762)"| Audience
+    Customer -->|"MEMBER_OF (4300)"| Household
+    Customer -->|"OWES (5777)"| Counterparty
+    Customer -->|"OWNS (14670)"| Account
+    CustomerLoan -->|"CLASSIFIED_AS (993)"| LoanProduct
+    CustomerLoan -->|"SECURED_BY (1517)"| Collateral
+    Lender -->|"FILED (895)"| Filing
+    Lender -->|"REGISTERED_AS (478)"| LegalEntity
+    Loan -->|"ORIGINATED_BY (8616)"| Lender
+    Loan -->|"SOLD_TO (5114)"| Purchaser
+    Product -->|"OFFERED_BY (32)"| Lender
+    SBALoan -->|"MADE_BY (144)"| DevelopmentCompany
+    SBALoan -->|"MADE_BY (822)"| Lender
+    SBALoan -->|"UNDER_FRANCHISE (65)"| Franchise
+    Tract -->|"IN_COUNTY (201)"| County
+```
+<!-- schema:end -->
+
 ## Quick start
 
 ```bash
